@@ -27,7 +27,7 @@ int panSpeed, tiltSpeed=0;
 
 void setup() {
   setupSerial();
-	setupNetwork();
+	setupNetworkConnection();
 	setupTimers_0_1_4_and_direction_pins();
   Udp.begin(localPort);
 //// while (millis() < (old_millis + 5000)  ) {}
