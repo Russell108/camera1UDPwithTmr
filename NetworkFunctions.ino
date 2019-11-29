@@ -48,7 +48,9 @@ void checkWiFIConn(){
 	//	}
   while((status = WiFi.status()) != WL_CONNECTED){
   	  Serial.println("WWe need to reconnect!!");
+			WiFi.end();
   		setupNetworkConnection();
+			Udp.begin(localPort);
   }
 }
 
