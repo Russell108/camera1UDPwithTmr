@@ -9,3 +9,4 @@ unsigned int localPort = 2390;      // local port to listen on
 char packetBuffer[9]; //buffer to hold incoming packet
 //char  ReplyBuffer[] = "Camera,3";       // a string to send back
 unsigned long lpr=0; // last packet received from Joystick
+bool connInPrgrss = false;

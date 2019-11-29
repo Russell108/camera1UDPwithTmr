@@ -21,14 +21,38 @@ void setupNetwork(){
 	
     status = WiFi.begin(ssid, pass);
 
-    // wait 10 seconds for connection:
-    delay(10000);
   }
   Serial.println("Connected to wifi");
   printWifiStatus();
 
   Serial.println("Starting connection to server...");
-	Udp.begin(localPort);
+	
+}
+
+void checkWiFIConn(){
+		Serial.print(" WiFI status= ");
+		
+		switch (WiFi.status()) {
+		  case WL_CONNECTED:
+		    Serial.println("WL_CONNECTED");
+		    break;
+		  case WL_CONNECTION_LOST:
+		    Serial.println("WL_CONNECTION_LOST");
+		    break;
+			  case WL_DISCONNECTED:
+			    Serial.println("WL_DISCONNECTED");
+			    break;
+		  default:
+				Serial.println("TBA");
+		    break;
+		}
+  while((status = WiFi.status()) != WL_CONNECTED){
+  	if (millis() > (old_millis2 + 1000)  ) {
+  	  Serial.println("We need to reconnect!!");
+  		setupNetwork();
+      old_millis2 = millis(); 
+    }
+  }
 }
 
 
