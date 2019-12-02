@@ -19,7 +19,9 @@
 #include "timerVariabledefs.h"
 int old_millis;
 int old_millis2;
-IPAddress camIP(10, 10, 10, 13);   /// needs to be configured per arduino depending on which camera it is to be
+// IPneeds to be configured per arduino depending on which camera it is to be
+//IPAddress camIP(10, 10, 10, 13);   /// For SML net work
+IPAddress camIP(192, 168, 4, 13);   /// For Arduino Ap
 
 ///////please enter your sensitive data in the Secret tab/arduino_secrets.h
 int panSpeed, tiltSpeed=0;
@@ -36,7 +38,7 @@ void setup() {
 // Udp.beginPacket({10,10,10,255},2390);
 //  Udp.write("hello world");
 // Udp.endPacket();
-	yTgtSPS=100;
+	//yTgtSPS=100;
 }
 
 void loop() {
@@ -58,7 +60,7 @@ void printSpeeds(){
  Serial.print("\nCam Pan/tilt spds: ");
  Serial.print(panSpeed);
  Serial.print(", ");
- Serial.println(yCurrSPS);	
+ Serial.println(tiltSpeed);	
 // Serial.print("\ntgtflag: ");
 // Serial.print(tgtflag);
 // Serial.print("\nflag: ");
