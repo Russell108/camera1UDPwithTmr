@@ -98,7 +98,6 @@ void setSpdAndDir(volatile unsigned int*	currSpd, volatile boolean *currDir,
 									const int tgtSpd, volatile unsigned long * timerCCR, const int pin){
 	
 	if((*currSpd ==0)){
-		flag=123;
 		calNewDirSpd(currSpd, currDir, tgtSpd, timerCCR, pin);
 		
 	}else{
@@ -141,7 +140,6 @@ void calNewSpd(volatile unsigned int*	currSpd, volatile boolean *currDir,
 	}else if(tgtDir != *currDir){
 		--*currSpd;
 	}
-	flag=*currSpd;
 
  	if (currSpd ==0){
  		*timerCCR = 0;
