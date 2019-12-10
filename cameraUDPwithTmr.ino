@@ -32,13 +32,6 @@ void setup() {
 	setupNetworkConnection();
 	setupTimers_0_1_4_and_direction_pins();
   Udp.begin(localPort);
-//// while (millis() < (old_millis + 5000)  ) {}
-//	Serial.println("send first pkt");
-// // only run this code on server
-// Udp.beginPacket({10,10,10,255},2390);
-//  Udp.write("hello world");
-// Udp.endPacket();
-	//yTgtSPS=100;
 }
 
 void loop() {
@@ -60,9 +53,5 @@ void printSpeeds(){
  Serial.print("\nCam Pan/tilt spds: ");
  Serial.print(panSpeed);
  Serial.print(", ");
- Serial.println(tiltSpeed);	
-// Serial.print("\ntgtflag: ");
-// Serial.print(tgtflag);
-// Serial.print("\nflag: ");
-// Serial.println(flag);
+ Serial.println(tiltSpeed);
 }

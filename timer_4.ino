@@ -141,74 +141,15 @@ void calNewSpd(volatile unsigned int*	currSpd, volatile boolean *currDir,
 	}else if(tgtDir != *currDir){
 		--*currSpd;
 	}
-	tgtflag=tgtSpd;
 	flag=*currSpd;
-//	unsigned int abstgtSpd= abs(tgtSpd);
-//	// flag = (*currDir == tgtDir)	? 11 : 22	;	
-//	tgtflag= *currSpd;
-//	 flag= *currSpd;				
-//   if( abstgtSpd > *currSpd){
-//		 flag= tgtSpd;
-// 		++*currSpd;
-//   }else if(*currSpd >0){
-//		// flag= 5432;
-//   	--*currSpd;
-//	 
-//   }
+
  	if (currSpd ==0){
  		*timerCCR = 0;
  	}
 	
 }
-//void setPanSpdAndDir(){
-//	if (xCurrSPS == 0){
-//		//	REG_TCC0_CCB1 =0;
-//		if (xTgtSPS != 0){
-//			setPanDir();
-//		}
-//	}else{
-//		//	REG_TCC0_CCB1 =40;
-//	}
-//	CalNewCurrSpeed( xTgtSPS, &xCurrSPS,&xCurDir);
-//	
-//};
 
-//void setTiltSpdAndDir(){
-//	
-//	if (yCurrSPS == 0){
-//		if (yTgtSPS == 0){
-//			REG_TCC1_CCB0 =0;
-//		}else{
-//			//set direction
-//			setTiltDir();
-//			REG_TCC1_CCB0 =40;
-//		
-//		}
-//	}//else{
-//		
-////	}
-//		CalNewCurrSpeed( yTgtSPS, &yCurrSPS,&yCurDir);
-//	
-//};
-//
-//void setPanDir( ){
-//	if (xTgtSPS >0){
-//		xCurDir=true;
-//		digitalWrite(4, HIGH);
-//	}else{
-//		xCurDir=false;
-//		digitalWrite(4, LOW);
-//	}
-//}
-//
-//void setTiltDir(){
-//	if (xTgtSPS >0){
-//		digitalWrite(6, LOW);
-//	}else{
-//		digitalWrite(6, HIGH);
-//	}
-//}
-
+// is this needed
 void CalNewCurrSpeed(const int tgtSpd, volatile unsigned long*	currS,bool volatile * dir){
 	
 		 bool tgtDir = (tgtSpd > 0) ? true : false ;
@@ -237,7 +178,7 @@ void CalNewCurrSpeed(const int tgtSpd, volatile unsigned long*	currS,bool volati
 	//		--*currS;
 	//	}
 	}
-
+// is this needed
 void calSpeedOppDir(const int tgtSpd, volatile  long* 	currS){
 	 long absTgtSpd;
   absTgtSpd= abs(tgtSpd);
