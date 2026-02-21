@@ -20,8 +20,9 @@
 int old_millis;
 int old_millis2;
 // IPneeds to be configured per arduino depending on which camera it is to be
-//IPAddress camIP(10, 10, 10, 13);   /// For SML net work
-IPAddress camIP(192, 168, 4, 14);   /// For Arduino Ap
+
+IPAddress camIP(10, 10, 10, 11);   /// For SML net work
+//IPAddress camIP(192, 168, 4, 14);   /// For Arduino Ap
 
 ///////please enter your sensitive data in the Secret tab/arduino_secrets.h
 int panSpeed, tiltSpeed=0;
@@ -53,5 +54,6 @@ void printSpeeds(){
  Serial.print("\nCam Pan/tilt spds: ");
  Serial.print(panSpeed);
  Serial.print(", ");
- Serial.println(tiltSpeed);
+ Serial.println(tiltSpeed);x
+ 
 }

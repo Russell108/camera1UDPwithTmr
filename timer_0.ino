@@ -1,7 +1,4 @@
-// alt function E 
-// Digital 6 PA4  => TCC1/WO[0]   // set this pin to alternate function & enable
-// Digital 5 PA5  => TCC1/WO[1]
-// PA 11 =>
+
 void tcc0Configure(int sampleRate){
 //  const uint8_t CHANNELS = 2;
 //  const uint8_t pwmPins[] = { 4, 7};   //PB10, PB11   enable the pin in the  port multi plexor register

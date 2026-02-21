@@ -77,12 +77,13 @@ void TC4_Handler (void) {
  	//t4cnt++;
 	setSpdAndDir(&xCurrSPS, &xCurDir, xTgtSPS , &REG_TCC0_CCB1, 4);
 	setSpdAndDir(&yCurrSPS, &yCurDir, yTgtSPS , &REG_TCC1_CCB0, 6);
-	unsigned	long spsPan = constrain(xCurrSPS,1,1000 );
-	unsigned	long spsTilt = constrain(yCurrSPS,1,1000 );
-	timer0Rate = (3200 * spsPan /1000);//	(25600 * spsTilt )/1000 1 rotqtion per sec at 128 microsteps where max spsTilt =1000
-	timer1Rate = (3200 * spsTilt/1000 );//	(25600 * spsTilt )/1000 1 rotqtion per sec at 128 microsteps where max spsTilt =1000
-	unsigned int periodPan=  (SystemCoreClock /(4  * timer0Rate - 1));
-	unsigned int periodTilt=  (SystemCoreClock /(4  * timer1Rate - 1));
+	unsigned	long spsPan = constrain(xCurrSPS,1,2000 );
+	unsigned	long spsTilt = constrain(yCurrSPS,1,2000 );
+	timer0Rate = (1600 * spsPan /1000);//	(25600 * spsTilt )/1000 1 rotqtion per sec at 128 microsteps where max spsTilt =1000
+	timer1Rate = (1600 * spsTilt/1000 );//	(25600 * spsTilt )/1000 1 rotqtion per sec at 128 microsteps where max spsTilt =1000
+//for freq should be: (SystemCoreClock/prescalerConfigBits)/ frequency - 1
+	unsigned int periodPan=  (SystemCoreClock /((20  * timer0Rate) - 1));  
+	unsigned int periodTilt=  (SystemCoreClock /((20  * timer1Rate) - 1));
 	
 	REG_TCC0_PERB =periodPan; 
 	REG_TCC1_PERB =periodTilt; 
@@ -95,7 +96,8 @@ void TC4_Handler (void) {
 
 
 void setSpdAndDir(volatile unsigned int*	currSpd, volatile boolean *currDir,
-									const int tgtSpd, volatile unsigned long * timerCCR, const int pin){
+									const int tgtSpd, volatile unsigned long * timerCCR, const int pin)
+{
 	
 	if((*currSpd ==0)){
 		calNewDirSpd(currSpd, currDir, tgtSpd, timerCCR, pin);
@@ -107,7 +109,8 @@ void setSpdAndDir(volatile unsigned int*	currSpd, volatile boolean *currDir,
 }
 
 void calNewDirSpd(volatile unsigned int*	currSpd, volatile boolean *currDir,
-	 								const int tgtSpd, volatile unsigned long * timerCCR, const int pin){
+	 								const int tgtSpd, volatile unsigned long * timerCCR, const int pin)
+{
 	
 	if(tgtSpd > 0){
 		*timerCCR = 20;
@@ -127,7 +130,8 @@ void calNewDirSpd(volatile unsigned int*	currSpd, volatile boolean *currDir,
 
 
 void calNewSpd(volatile unsigned int*	currSpd, volatile boolean *currDir,
-	 								const int tgtSpd, volatile unsigned long * timerCCR){
+	 								const int tgtSpd, volatile unsigned long * timerCCR)
+{
  
   bool tgtDir = (tgtSpd >0)	? true : false;		
 	if(tgtDir == *currDir){
@@ -148,7 +152,8 @@ void calNewSpd(volatile unsigned int*	currSpd, volatile boolean *currDir,
 }
 
 // is this needed
-void CalNewCurrSpeed(const int tgtSpd, volatile unsigned long*	currS,bool volatile * dir){
+void CalNewCurrSpeed(const int tgtSpd, volatile unsigned long*	currS,bool volatile * dir)
+{
 	
 		 bool tgtDir = (tgtSpd > 0) ? true : false ;
 		 long absTgtSpd = abs(tgtSpd);
@@ -175,9 +180,10 @@ void CalNewCurrSpeed(const int tgtSpd, volatile unsigned long*	currS,bool volati
 	//	}else if(absTgtSpd < *currS){
 	//		--*currS;
 	//	}
-	}
+}
 // is this needed
-void calSpeedOppDir(const int tgtSpd, volatile  long* 	currS){
+void calSpeedOppDir(const int tgtSpd, volatile  long* 	currS)
+{
 	 long absTgtSpd;
   absTgtSpd= abs(tgtSpd);
 	if(absTgtSpd > *currS){

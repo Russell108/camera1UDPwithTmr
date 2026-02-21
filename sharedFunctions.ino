@@ -1,7 +1,6 @@
 
 
 void setupTimers_0_1_4_and_direction_pins(){
- // pinMode(LED_PIN,OUTPUT); //this configures the LED pin, you can remove this it's just example code
 	pinMode(4, OUTPUT);    // sets the digital pin 6 as output for pan direction
 	pinMode(6, OUTPUT);    // sets the digital pin 6 as output for titl direction
 	digitalWrite(4, HIGH);
